@@ -381,6 +381,7 @@ if (conHover) {
 
   eventos.forEach((evento) => {
     const fila = evento.querySelector(".evento_fila");
+    if (!evento.dataset.img) return; // sin film: la fila no muestra preview
 
     fila.addEventListener("mouseenter", () => {
       previewImg.src = evento.dataset.img;

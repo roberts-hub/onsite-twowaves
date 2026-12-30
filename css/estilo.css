@@ -360,6 +360,7 @@ body.menu-abierto .menu-movil { opacity: 1; visibility: visible; }
   transition: padding 0.35s;
   cursor: pointer; /* abre el film en el reproductor al hacer clic */
 }
+.evento:not([data-film]) .evento_fila { cursor: default; }
 .evento_fila:hover { padding-left: 0.8rem; }
 .evento_num { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--crema-50); }
 .evento_nombre {
@@ -457,6 +458,8 @@ body.menu-abierto .menu-movil { opacity: 1; visibility: visible; }
 .trabajo .etiqueta { transition: color 0.3s; }
 .trabajo:hover .etiqueta { color: var(--crema); }
 .trabajo:nth-child(even) { transform: translateY(clamp(1rem, 4vw, 3rem)); }
+/* si son impares, el último cierra la cuadrícula a todo lo ancho */
+@media (min-width: 861px) { .trabajo:last-child:nth-child(odd) { grid-column: 1 / -1; margin-top: clamp(1rem, 4vw, 3rem); } }
 
 /* ── reproductor (mismo patrón que twowaves.mx) ── */
 .reproductor {
